@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="mystyle.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="youth-page" data-page="login">
 
     <div class="container">
         <header>
@@ -18,6 +18,13 @@
     <h1>🔥"Nadie tome en poco tu Juventud" </h1>
     <p id="saludo">¡Mantén encendido el fuego de la palabra!</p>
 </header>
+
+        <!-- Eder: mascota de la célula -->
+        <div class="eder-widget eder-widget--login">
+            <div class="eder-mascot" data-eder data-eder-state="happy" data-eder-size="150" aria-hidden="true"></div>
+            <p class="eder-name-tag">Eder <span>· tu compañero de racha</span></p>
+            <p class="eder-speech" data-eder-messages="¡Qué bueno verte! 🔥|Mantén encendida tu racha ✨|Hoy es un buen día para vivir la Palabra 📖">¡Hola! Soy Eder, tu compañero de racha.</p>
+        </div>
 
         <!-- Pestañas de Login / Registro -->
         <div class="tab-menu">
@@ -45,6 +52,13 @@
                 <input type="tel" id="reg-tel" placeholder="Ej: 04121234567">
             </div>
             <button class="btn btn-primary" onclick="ejecutarRegistro()">Solicitar Registro</button>
+        </div>
+
+        <!-- Versículo destacado -->
+        <div class="versiculo-card">
+            <span class="versiculo-icono" aria-hidden="true">🕊️</span>
+            <p class="versiculo-texto">«Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes en palabra, conducta, amor, espíritu, fe y pureza.»</p>
+            <cite class="versiculo-ref">1 Timoteo 4:12</cite>
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
@@ -83,6 +97,7 @@
         registrarNuevoJoven(nombre, tel);
     }
 </script>
+<script src="eder.js"></script>
  <!-- Cierre del container principal -->
 </body>
 </html>

@@ -357,3 +357,1160 @@ header p {
     color: var(--accent-color, #ff6600);
     font-weight: 600;
 }
+
+/* ============================================================================
+   CAPA VISUAL "EDER" — SOLO PANTALLAS DE JÓVENES
+   ----------------------------------------------------------------------------
+   Todo lo nuevo vive bajo .youth-page (index, panel, tareas, tienda y
+   escanear). admin.html y kids.html no llevan esa clase, así que su aspecto
+   no cambia. Nada de aquí toca la lógica ni la base de datos.
+   ========================================================================== */
+
+.youth-page {
+    --eder-cream: #fff4df;
+    --eder-red: #e11d2e;
+    --eder-blue: #2f6fb5;
+    --eder-gold: #f8c907;
+    --eder-gold-soft: #ffd54a;
+    background:
+        radial-gradient(900px 520px at 12% -8%, rgba(47, 111, 181, 0.30), transparent 62%),
+        radial-gradient(720px 420px at 100% 4%, rgba(225, 29, 46, 0.16), transparent 62%),
+        radial-gradient(650px 420px at 50% 112%, rgba(248, 201, 7, 0.09), transparent 64%),
+        #0f1522;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.youth-page .container {
+    position: relative;
+    background: linear-gradient(168deg, #1e293b 0%, #182234 100%);
+    border-color: rgba(96, 165, 250, 0.16);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Botones: tacto, rebote y ripple ---------- */
+.youth-page .btn,
+.youth-page .tab-btn {
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+
+.youth-page .btn:active,
+.youth-page .tab-btn:active {
+    transform: scale(0.965) translateY(1px);
+}
+
+.youth-page .btn-primary {
+    background-image: linear-gradient(135deg, #ff3b2f 0%, #e11d2e 55%, #b31322 100%);
+    box-shadow: 0 6px 18px rgba(225, 29, 46, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.youth-page .btn-secondary {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+@media (hover: hover) {
+    .youth-page .btn:hover {
+        transform: translateY(-1px);
+    }
+    .youth-page .btn:active:hover {
+        transform: scale(0.965) translateY(1px);
+    }
+}
+
+.youth-page .eder-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+    transform: scale(0);
+    animation: eder-ripple 0.6s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes eder-ripple {
+    to { transform: scale(1); opacity: 0; }
+}
+
+/* ---------- Mascota Eder ---------- */
+.youth-page .eder-mascot {
+    position: relative;
+    width: var(--eder-size, 120px);
+    max-width: 100%;
+    display: inline-block;
+    flex-shrink: 0;
+    line-height: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.youth-page .eder-svg-wrap { width: 100%; }
+
+.youth-page .eder-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
+}
+
+.youth-page .eder-char {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: eder-bob 3.2s ease-in-out infinite;
+    will-change: transform;
+}
+.youth-page .eder-head {
+    transform-box: fill-box;
+    transform-origin: 50% 88%;
+    animation: eder-head-idle 3.8s ease-in-out infinite;
+}
+.youth-page .eder-ear-left {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    animation: eder-ear-l 3.2s ease-in-out infinite;
+}
+.youth-page .eder-ear-right {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: eder-ear-r 3.2s ease-in-out infinite;
+}
+.youth-page .eder-tail {
+    transform-box: fill-box;
+    transform-origin: 100% 60%;
+    animation: eder-tail-wag 2.6s ease-in-out infinite;
+}
+.youth-page .eder-scarf-tail {
+    transform-box: fill-box;
+    transform-origin: 0% 0%;
+    animation: eder-scarf-sway 2.8s ease-in-out infinite;
+}
+.youth-page .eder-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eder-blink 5.6s infinite;
+}
+.youth-page .eder-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.youth-page .eder-eyes-happy,
+.youth-page .eder-eyes-closed,
+.youth-page .eder-brows,
+.youth-page .eder-tears,
+.youth-page .eder-zzz,
+.youth-page .eder-sparkles,
+.youth-page .eder-mouth-frown,
+.youth-page .eder-mouth-open {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.youth-page .eder-eyes-happy,
+.youth-page .eder-eyes-closed,
+.youth-page .eder-tear,
+.youth-page .eder-z,
+.youth-page .eder-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* --- Estado: feliz --- */
+.youth-page .eder-mascot[data-state="happy"] .eder-char { animation: eder-happy-bounce 0.95s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="happy"] .eder-head { animation: eder-head-happy 1.9s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="happy"] .eder-tail { animation: eder-tail-wag 0.8s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="happy"] .eder-eyes-open { opacity: 0; }
+.youth-page .eder-mascot[data-state="happy"] .eder-eyes-happy { opacity: 1; }
+.youth-page .eder-mascot[data-state="happy"] .eder-sparkles { opacity: 1; }
+.youth-page .eder-mascot[data-state="happy"] .eder-spark { animation: eder-twinkle 2.6s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="happy"] .eder-spark-2 { animation-delay: 0.7s; }
+.youth-page .eder-mascot[data-state="happy"] .eder-spark-3 { animation-delay: 1.3s; }
+.youth-page .eder-mascot[data-state="happy"] .eder-spark-4 { animation-delay: 1.9s; }
+
+/* --- Estado: emocionado --- */
+.youth-page .eder-mascot[data-state="excited"] .eder-char { animation: eder-jump 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
+.youth-page .eder-mascot[data-state="excited"] .eder-head { animation: eder-head-excited 0.5s ease-in-out infinite alternate; }
+.youth-page .eder-mascot[data-state="excited"] .eder-ear-left { animation: eder-ear-l 0.5s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="excited"] .eder-ear-right { animation: eder-ear-r 0.5s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="excited"] .eder-tail { animation: eder-tail-wag 0.35s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="excited"] .eder-eyes-open { opacity: 0; }
+.youth-page .eder-mascot[data-state="excited"] .eder-eyes-happy { opacity: 1; }
+.youth-page .eder-mascot[data-state="excited"] .eder-mouth-smile { opacity: 0; }
+.youth-page .eder-mascot[data-state="excited"] .eder-mouth-open { opacity: 1; }
+.youth-page .eder-mascot[data-state="excited"] .eder-sparkles { opacity: 1; }
+.youth-page .eder-mascot[data-state="excited"] .eder-spark { animation: eder-twinkle 0.9s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="excited"] .eder-spark-2 { animation-delay: 0.2s; }
+.youth-page .eder-mascot[data-state="excited"] .eder-spark-3 { animation-delay: 0.4s; }
+.youth-page .eder-mascot[data-state="excited"] .eder-spark-4 { animation-delay: 0.6s; }
+.youth-page .eder-mascot[data-state="excited"] .eder-shadow { animation: eder-shadow-pulse 0.82s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="excited"] .eder-blush { opacity: 0.85; }
+
+/* --- Estado: triste (racha perdida) --- */
+.youth-page .eder-mascot[data-state="sad"] .eder-char { animation: eder-sad-sway 3.4s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sad"] .eder-head { animation: eder-head-sad 3.4s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sad"] .eder-ear-left { animation: eder-ear-droop-l 3.4s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sad"] .eder-ear-right { animation: eder-ear-droop-r 3.4s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sad"] .eder-tail { animation: none; }
+.youth-page .eder-mascot[data-state="sad"] .eder-eye { animation: none; transform: scaleY(0.86); }
+.youth-page .eder-mascot[data-state="sad"] .eder-brows { opacity: 1; }
+.youth-page .eder-mascot[data-state="sad"] .eder-tears { opacity: 1; }
+.youth-page .eder-mascot[data-state="sad"] .eder-tear { animation: eder-tear-fall 1.9s ease-in infinite; }
+.youth-page .eder-mascot[data-state="sad"] .eder-tear-2 { animation-delay: 0.55s; }
+.youth-page .eder-mascot[data-state="sad"] .eder-mouth-smile { opacity: 0; }
+.youth-page .eder-mascot[data-state="sad"] .eder-mouth-frown { opacity: 1; }
+.youth-page .eder-mascot[data-state="sad"] .eder-sparkles { opacity: 0; }
+.youth-page .eder-mascot[data-state="sad"] .eder-blush { opacity: 0.3; }
+
+/* --- Estado: adormilado --- */
+.youth-page .eder-mascot[data-state="sleepy"] .eder-char { animation: eder-sleep-sway 4.6s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-head { animation: eder-head-sleep 4.6s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-ear-left { animation: eder-ear-droop-l 4.6s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-ear-right { animation: eder-ear-droop-r 4.6s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-tail { animation: none; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-eye { animation: none; transform: scaleY(0.32); }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-zzz { opacity: 1; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-z { animation: eder-zzz-float 3s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-z2 { animation-delay: 0.45s; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-z3 { animation-delay: 0.9s; }
+.youth-page .eder-mascot[data-state="sleepy"] .eder-sparkles { opacity: 0; }
+
+/* --- Estado: dormido --- */
+.youth-page .eder-mascot[data-state="sleep"] .eder-char { animation: eder-sleep-breathe 4.2s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-head { animation: eder-head-sleep-deep 4.2s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-ear-left { animation: eder-ear-droop-l 4.2s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-ear-right { animation: eder-ear-droop-r 4.2s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-tail { animation: none; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-eyes-open { opacity: 0; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-eyes-closed { opacity: 1; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-zzz { opacity: 1; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-z { animation: eder-zzz-float 3.2s ease-in-out infinite; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-z2 { animation-delay: 0.5s; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-z3 { animation-delay: 1s; }
+.youth-page .eder-mascot[data-state="sleep"] .eder-sparkles { opacity: 0; }
+
+/* --- Estado: despertando --- */
+.youth-page .eder-mascot[data-state="waking"] .eder-char { animation: eder-stretch 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.youth-page .eder-mascot[data-state="waking"] .eder-eyes-open { opacity: 1; }
+.youth-page .eder-mascot[data-state="waking"] .eder-zzz { opacity: 0; }
+.youth-page .eder-mascot[data-state="waking"] .eder-sparkles { opacity: 1; }
+.youth-page .eder-mascot[data-state="waking"] .eder-spark { animation: eder-twinkle 1.4s ease-in-out infinite; }
+
+/* ---------- Keyframes de Eder ---------- */
+@keyframes eder-bob {
+    0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+    50% { transform: translateY(-5px) rotate(0.8deg); }
+}
+@keyframes eder-head-idle {
+    0%, 100% { transform: rotate(-2.5deg); }
+    50% { transform: rotate(2.5deg); }
+}
+@keyframes eder-ear-l {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(7deg); }
+}
+@keyframes eder-ear-r {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-7deg); }
+}
+@keyframes eder-tail-wag {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(10deg); }
+}
+@keyframes eder-scarf-sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(4deg); }
+}
+@keyframes eder-blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    93%, 96% { transform: scaleY(0.08); }
+}
+@keyframes eder-happy-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+@keyframes eder-head-happy {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+@keyframes eder-jump {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    36% { transform: translateY(-22px) scale(0.96, 1.08); }
+    68% { transform: translateY(0) scale(1.06, 0.93); }
+    84% { transform: translateY(-4px) scale(0.99, 1.02); }
+}
+@keyframes eder-head-excited {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+}
+@keyframes eder-shadow-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.35; }
+    50% { transform: scale(0.78); opacity: 0.2; }
+}
+@keyframes eder-sad-sway {
+    0%, 100% { transform: translateY(5px) rotate(-1.2deg); }
+    50% { transform: translateY(7px) rotate(1deg); }
+}
+@keyframes eder-head-sad {
+    0%, 100% { transform: rotate(-8deg) translateY(3px); }
+    50% { transform: rotate(-5deg) translateY(5px); }
+}
+@keyframes eder-ear-droop-l {
+    0%, 100% { transform: rotate(26deg); }
+    50% { transform: rotate(32deg); }
+}
+@keyframes eder-ear-droop-r {
+    0%, 100% { transform: rotate(-26deg); }
+    50% { transform: rotate(-32deg); }
+}
+@keyframes eder-tear-fall {
+    0% { opacity: 0; transform: translateY(-4px) scale(0.5); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(26px) scale(1); }
+}
+@keyframes eder-zzz-float {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(12px, -18px) scale(1.15); }
+}
+@keyframes eder-twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+}
+@keyframes eder-sleep-sway {
+    0%, 100% { transform: rotate(-2deg) translateY(3px); }
+    50% { transform: rotate(2deg) translateY(5px); }
+}
+@keyframes eder-head-sleep {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(-4deg); }
+}
+@keyframes eder-sleep-breathe {
+    0%, 100% { transform: translateY(2px) scale(1, 1); }
+    50% { transform: translateY(4px) scale(1.015, 0.985); }
+}
+@keyframes eder-head-sleep-deep {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(-7deg); }
+}
+@keyframes eder-stretch {
+    0% { transform: scale(1, 1); }
+    35% { transform: translateY(-3px) scale(0.96, 1.09); }
+    65% { transform: scale(1.04, 0.94); }
+    100% { transform: scale(1, 1); }
+}
+@keyframes eder-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+.youth-page .eder-pop {
+    animation: eder-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+    transform-origin: center;
+    display: inline-block;
+}
+
+/* ---------- Widgets de Eder + bocadillo ---------- */
+.youth-page .eder-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: -4px 0 16px;
+}
+
+.youth-page .eder-widget--login {
+    margin: -8px 0 16px;
+}
+
+.youth-page .eder-widget--banner {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(47, 111, 181, 0.18), rgba(15, 23, 42, 0.38));
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    text-align: left;
+}
+
+.youth-page .eder-name-tag {
+    margin: 2px 0 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.youth-page .eder-name-tag span {
+    color: #ffd54a;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+.youth-page .eder-speech {
+    position: relative;
+    margin: 8px auto 0;
+    padding: 9px 14px;
+    max-width: 100%;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #fffaf0, #f4e7cd);
+    color: #4a3a28;
+    border: 1px solid rgba(190, 150, 90, 0.45);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    font-weight: 600;
+    text-align: center;
+}
+
+.youth-page .eder-widget:not(.eder-widget--banner) .eder-speech::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    background: #fbf2e0;
+    border-left: 1px solid rgba(190, 150, 90, 0.45);
+    border-top: 1px solid rgba(190, 150, 90, 0.45);
+    transform: rotate(45deg);
+    border-radius: 2px;
+}
+
+.youth-page .eder-widget--banner .eder-speech {
+    flex: 1;
+    margin: 0;
+    text-align: left;
+    border-top-left-radius: 4px;
+}
+
+.youth-page .eder-speech-pop {
+    animation: eder-speech-pop 0.4s ease;
+}
+
+@keyframes eder-speech-pop {
+    0% { opacity: 0.2; transform: translateY(4px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Tarjeta de racha con Eder (panel) ---------- */
+.youth-page .racha-card {
+    position: relative;
+    overflow: visible;
+    gap: 10px;
+    padding: 16px;
+}
+
+.youth-page .racha-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(70% 120% at 85% 15%, rgba(248, 201, 7, 0.16), transparent 65%),
+        radial-gradient(60% 100% at 0% 100%, rgba(47, 111, 181, 0.22), transparent 70%);
+}
+
+.youth-page .racha-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.youth-page .racha-card .fuego-animado {
+    font-size: 2.2rem;
+}
+
+.youth-page .racha-card .racha-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.youth-page .racha-card .racha-info h2 {
+    font-size: 2rem;
+    text-shadow: 0 0 18px rgba(249, 33, 22, 0.45);
+}
+
+.youth-page .racha-card .eder-mascot {
+    width: var(--eder-size, 138px);
+    margin: -10px -6px -12px 0;
+}
+
+.youth-page .racha-card.eder-racha-up {
+    animation: eder-racha-glow 1.4s ease-out 2;
+}
+
+@keyframes eder-racha-glow {
+    0% { box-shadow: 0 4px 15px rgba(234, 88, 12, 0.2); }
+    35% { box-shadow: 0 0 0 2px rgba(248, 201, 7, 0.55), 0 0 36px rgba(249, 115, 22, 0.65); }
+    100% { box-shadow: 0 4px 15px rgba(234, 88, 12, 0.2); }
+}
+
+.youth-page .eder-speech--panel {
+    margin: -8px auto 16px;
+    max-width: 94%;
+    text-align: center;
+    font-size: 0.82rem;
+}
+
+.youth-page .eder-speech--panel::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    background: #fbf2e0;
+    border-left: 1px solid rgba(190, 150, 90, 0.45);
+    border-top: 1px solid rgba(190, 150, 90, 0.45);
+    transform: rotate(45deg);
+    border-radius: 2px;
+}
+
+/* ---------- Barras de progreso animadas ---------- */
+.youth-page .eder-progress-card {
+    margin: 0 0 18px;
+    padding: 13px 15px 12px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.youth-page .eder-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 0.78rem;
+}
+
+.youth-page .eder-progress-title {
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.youth-page .eder-progress-level {
+    color: #ffd54a;
+    font-weight: 800;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.youth-page .eder-progress-track {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(2, 6, 23, 0.72);
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.youth-page .eder-progress-fill {
+    position: relative;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    background: linear-gradient(90deg, #f92116 0%, #ff7a18 48%, #f8c907 100%);
+    box-shadow: 0 0 12px rgba(249, 115, 22, 0.55);
+    transition: width 0.9s cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+
+.youth-page .eder-progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.5) 50%, transparent 80%);
+    transform: translateX(-100%);
+    animation: eder-bar-shine 2.8s ease-in-out infinite;
+}
+
+@keyframes eder-bar-shine {
+    0%, 55% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.youth-page .eder-progress-hint {
+    margin: 8px 0 0;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: var(--text-secondary);
+}
+
+/* ---------- Tarjetas de versículo (pergamino) ---------- */
+.youth-page .versiculo-card {
+    position: relative;
+    margin: 22px 0 18px;
+    padding: 16px 18px 14px 20px;
+    border-radius: 14px;
+    color: #4a3a28;
+    border: 1px solid rgba(190, 150, 90, 0.55);
+    background:
+        radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.6), transparent 55%),
+        linear-gradient(135deg, #fdf6e6 0%, #f3e4c8 60%, #e9d5b2 100%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+}
+
+.youth-page .versiculo-card::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba(160, 120, 60, 0.28);
+    border-radius: 9px;
+    pointer-events: none;
+}
+
+.youth-page .versiculo-icono {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    font-size: 1.15rem;
+    opacity: 0.55;
+}
+
+.youth-page .versiculo-texto {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 8px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #3f3222;
+}
+
+.youth-page .versiculo-ref {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-style: normal;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #9a6b1f;
+}
+
+/* ---------- Tareas: insignias con brillo y entrada animada ---------- */
+.youth-page[data-page="tareas"] #contenedor-tareas .tarea-card {
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(96, 165, 250, 0.22);
+    background: linear-gradient(150deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.65));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    animation: eder-card-in 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    animation-delay: var(--eder-delay, 0ms);
+}
+
+.youth-page[data-page="tareas"] #contenedor-tareas.eder-settled .tarea-card {
+    animation: none;
+}
+
+.youth-page[data-page="tareas"] #contenedor-tareas .tarea-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(248, 201, 7, 0.55), transparent);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.youth-page[data-page="tareas"] #contenedor-tareas .badge {
+    position: relative;
+    overflow: hidden;
+}
+
+.youth-page[data-page="tareas"] #contenedor-tareas .badge::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: translateX(-160%) skewX(-20deg);
+    animation: eder-badge-shine 3.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes eder-badge-shine {
+    0%, 55% { transform: translateX(-160%) skewX(-20deg); }
+    85%, 100% { transform: translateX(340%) skewX(-20deg); }
+}
+
+@keyframes eder-card-in {
+    0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.youth-page[data-page="tareas"] #contenedor-tareas .puntos-recompensa {
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+    animation: eder-pts-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes eder-pts-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+.youth-page[data-page="tareas"] .tarea-card h3 {
+    color: #f8fafc;
+}
+
+.youth-page[data-page="tareas"] #contenedor-tareas .btn-completado {
+    animation: eder-done-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes eder-done-glow {
+    0%, 100% { box-shadow: 0 0 0 rgba(34, 197, 94, 0); }
+    50% { box-shadow: 0 0 16px rgba(34, 197, 94, 0.35); }
+}
+
+.youth-page #contenedor-anuncios .tarea-card {
+    animation: eder-card-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* ---------- Tienda: tarjetas animadas ---------- */
+.youth-page[data-page="tienda"] #contenedor-premios .tarea-card {
+    animation: eder-card-in 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    animation-delay: var(--eder-delay, 0ms);
+}
+
+.youth-page[data-page="tienda"] #contenedor-premios.eder-settled .tarea-card {
+    animation: none;
+}
+
+/* ---------- Escanear: marco de cámara ---------- */
+.youth-page .scan-frame {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    margin: 18px auto 20px;
+    padding: 10px;
+    border-radius: 20px;
+    background: linear-gradient(150deg, rgba(47, 111, 181, 0.28), rgba(15, 23, 42, 0.5));
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    box-shadow: 0 0 0 1px rgba(248, 201, 7, 0.12), 0 16px 40px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.youth-page .scan-frame::before,
+.youth-page .scan-frame::after {
+    content: '';
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: 3px solid rgba(248, 201, 7, 0.75);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 2;
+}
+.youth-page .scan-frame::before {
+    top: 6px;
+    left: 6px;
+    border-right: none;
+    border-bottom: none;
+}
+.youth-page .scan-frame::after {
+    right: 6px;
+    bottom: 6px;
+    border-left: none;
+    border-top: none;
+}
+
+.youth-page .scan-frame-line {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 12px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(248, 201, 7, 0.95), transparent);
+    box-shadow: 0 0 14px rgba(248, 201, 7, 0.8);
+    animation: eder-scan 2.6s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes eder-scan {
+    0% { top: 12px; opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { top: calc(100% - 18px); opacity: 0.4; }
+}
+
+.youth-page #reader {
+    position: relative;
+    z-index: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: none !important;
+}
+
+.youth-page #reader video,
+.youth-page #reader canvas {
+    border-radius: 10px;
+}
+
+.youth-page #reader button {
+    border-radius: 10px !important;
+    font-family: inherit;
+}
+
+.youth-page #reader button.html5-qrcode-element {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(248, 201, 7, 0.35);
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #2f6fb5 0%, #1d4f86 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.youth-page #reader button.html5-qrcode-element:active {
+    transform: scale(0.97);
+}
+
+.youth-page #reader #html5-qrcode-anchor-scan-type-change {
+    display: inline-block;
+    margin-top: 10px;
+    color: #93c5fd;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(147, 197, 253, 0.55);
+}
+
+.youth-page #reader__scan_region {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* ---------- Modal de recompensa__________ */
+.youth-page .eder-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.youth-page #eder-confetti-layer {
+    z-index: 10020;
+}
+
+.youth-page #eder-toast-layer {
+    z-index: 10030;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 16px 26px;
+}
+
+.youth-page .eder-toast {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(248, 201, 7, 0.4);
+    color: #fff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transform: translateY(14px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.3s ease;
+}
+.youth-page .eder-toast.is-visible {
+    transform: none;
+    opacity: 1;
+}
+.youth-page .eder-toast-icon {
+    font-size: 1rem;
+}
+
+.youth-page .eder-confetti-burst {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.youth-page .eder-confetti {
+    position: absolute;
+    top: -24px;
+    display: block;
+    border-radius: 2px;
+    animation-name: eder-confetti-fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    will-change: transform, opacity;
+}
+
+.youth-page .eder-confetti--round {
+    border-radius: 50%;
+}
+
+@keyframes eder-confetti-fall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: 1; }
+    100% { transform: translate3d(var(--eder-drift, 0px), 110vh, 0) rotate(var(--eder-rot, 360deg)); opacity: 0.9; }
+}
+
+.youth-page .eder-points-burst {
+    position: fixed;
+    left: 50%;
+    top: 38%;
+    z-index: 10015;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffd54a;
+    text-shadow: 0 4px 18px rgba(248, 201, 7, 0.55), 0 2px 6px rgba(0, 0, 0, 0.6);
+    animation: eder-burst-up 1.5s ease-out forwards;
+}
+
+@keyframes eder-burst-up {
+    0% { opacity: 0; transform: translate(-50%, -30%) scale(0.6); }
+    18% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+    100% { opacity: 0; transform: translate(-50%, -130%) scale(1); }
+}
+
+/* --- Modal --- */
+.youth-page .eder-modal-root {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at 50% 38%, rgba(20, 30, 52, 0.6), rgba(3, 6, 14, 0.9));
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.youth-page .eder-modal-root.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.youth-page .eder-modal-glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(248, 201, 7, 0.22), rgba(47, 111, 181, 0.14) 45%, transparent 70%);
+    filter: blur(8px);
+    animation: eder-glow-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes eder-glow-pulse {
+    0%, 100% { transform: scale(0.92); opacity: 0.75; }
+    50% { transform: scale(1.08); opacity: 1; }
+}
+
+.youth-page .eder-modal {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 22px 20px 20px;
+    border-radius: 24px;
+    text-align: center;
+    background: linear-gradient(160deg, #26324a 0%, #172033 55%, #101726 100%);
+    border: 1px solid rgba(248, 201, 7, 0.35);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(248, 201, 7, 0.12);
+    transform: translateY(16px) scale(0.94);
+    transition: transform 0.32s cubic-bezier(0.18, 0.9, 0.28, 1.15);
+}
+
+.youth-page .eder-modal-root.is-open .eder-modal {
+    transform: none;
+}
+
+.youth-page .eder-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 3;
+}
+.youth-page .eder-modal-close:active {
+    transform: scale(0.92);
+}
+
+.youth-page .eder-modal-mascot {
+    display: block;
+    margin: -8px auto 0;
+}
+
+.youth-page .eder-modal-kicker {
+    margin: 0 0 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ffd54a;
+}
+
+.youth-page .eder-modal-title {
+    margin: 0 0 8px;
+    font-size: 1.32rem;
+    line-height: 1.2;
+    color: #fffdf7;
+}
+
+.youth-page .eder-modal-body {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.youth-page .eder-modal-reward {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 0 12px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 201, 7, 0.45);
+    background: rgba(248, 201, 7, 0.12);
+    color: #ffd54a;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 0 20px rgba(248, 201, 7, 0.12) inset;
+}
+
+.youth-page .eder-modal-reward-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.youth-page .eder-modal-verse {
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 3px solid rgba(248, 201, 7, 0.75);
+    background: rgba(248, 201, 7, 0.07);
+    text-align: left;
+}
+
+.youth-page .eder-modal-verse-text {
+    margin: 0 0 6px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #f1e7d3;
+}
+
+.youth-page .eder-modal-verse-ref {
+    display: block;
+    font-style: normal;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #ffd54a;
+}
+
+.youth-page .eder-modal-btn {
+    margin-top: 2px;
+}
+
+.youth-page .eder-modal-reward[hidden],
+.youth-page .eder-modal-verse[hidden],
+.youth-page .eder-modal-body[hidden] {
+    display: none !important;
+}
+
+/* ---------- Respuesta reducida a animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .youth-page .eder-mascot * {
+        animation: none !important;
+        transition: none !important;
+    }
+    .youth-page .eder-progress-fill,
+    .youth-page .eder-progress-fill::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .youth-page .eder-modal-root,
+    .youth-page .eder-modal,
+    .youth-page .eder-toast {
+        transition: none !important;
+    }
+    .youth-page .eder-points-burst {
+        display: none !important;
+    }
+    .youth-page[data-page="tareas"] #contenedor-tareas .tarea-card,
+    .youth-page[data-page="tienda"] #contenedor-premios .tarea-card,
+    .youth-page #contenedor-anuncios .tarea-card {
+        animation: none !important;
+    }
+    .youth-page .eder-widget--banner .eder-speech {
+        margin: 0;
+    }
+}
+
+/* ---------- Pantallas muy pequeñas ---------- */
+@media (max-width: 360px) {
+    .youth-page .racha-card {
+        gap: 6px;
+        padding: 12px;
+    }
+    .youth-page .racha-card .eder-mascot {
+        width: 112px;
+        margin-right: -8px;
+    }
+    .youth-page .racha-card .fuego-animado {
+        font-size: 1.7rem;
+    }
+    .youth-page .racha-card .racha-info h2 {
+        font-size: 1.7rem;
+    }
+    .youth-page .eder-widget--banner {
+        gap: 8px;
+        padding: 10px;
+    }
+}

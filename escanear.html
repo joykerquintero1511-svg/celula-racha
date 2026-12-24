@@ -8,7 +8,7 @@
     <link rel="icon" href="icono.png" type="image/png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="youth-page" data-page="escanear">
     
 
     <div class="container text-center">
@@ -17,12 +17,29 @@
         <img src="logoCJ.png" alt="Logo Célula" class="logo-img">
     </div>
 </header>
+
+        <!-- Eder te anima a escanear -->
+        <div class="eder-widget eder-widget--banner">
+            <div class="eder-mascot" data-eder data-eder-state="happy" data-eder-size="88" aria-hidden="true"></div>
+            <p class="eder-speech" data-eder-messages="¡Apunta con calma y escanea tu racha! 🔥|Estoy aquí para recibirte. ¡Vamos!|Tu asistencia enciende la llama de la célula.">¡Apunta con calma y escanea tu racha! 🔥</p>
+        </div>
+
         <h2>Apunta al Código QR</h2>
         <p>Coloca la cámara frente al código provisto este jueves en la célula.</p>
         
-        <div id="reader" style="width: 100%; max-width: 350px; margin: 20px auto;"></div>
+        <div class="scan-frame">
+            <div id="reader" style="width: 100%; max-width: 350px; margin: 0 auto;"></div>
+            <div class="scan-frame-line" aria-hidden="true"></div>
+        </div>
         
         <a href="panel.html" class="btn btn-secondary">Regresar al Inicio</a>
+
+        <!-- Versículo destacado -->
+        <div class="versiculo-card">
+            <span class="versiculo-icono" aria-hidden="true">🕊️</span>
+            <p class="versiculo-texto">«Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos.»</p>
+            <cite class="versiculo-ref">Mateo 18:20</cite>
+        </div>
 
         <p style="text-align: center; color: var(--text-secondary); font-size: 0.85rem; margin-top: 20px;">
             Created with ❤️ by Joyker Quintero
@@ -45,9 +62,7 @@
         let html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
         html5QrcodeScanner.render(onScanSuccess);
     </script>
+    <script src="eder.js"></script>
 
-    
-</body>
-</html>
 </body>
 </html>

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="mystyle.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="youth-page" data-page="tienda">
 
     <div class="container" style="max-width: 500px;">
         <header>
@@ -20,6 +20,12 @@
             <p>Canjea tus puntos acumulados por recompensas reales</p>
         </header>
 
+        <!-- Eder te acompaña en la tienda -->
+        <div class="eder-widget eder-widget--banner">
+            <div class="eder-mascot" data-eder data-eder-state="happy" data-eder-size="92" aria-hidden="true"></div>
+            <p class="eder-speech" data-eder-messages="¡Cada punto que sumas te acerca a un premio! 🎁|Elige con calma y disfruta tu recompensa. ✨|Lo que siembras con constancia, lo cosechas con alegría.">¡Cada punto que sumas te acerca a un premio! 🎁</p>
+        </div>
+
         <!-- Tarjeta de Saldo Actual del Estudiante -->
         <div class="racha-card" style="justify-content: space-between; padding: 16px 20px; margin-bottom: 20px; border: 2px solid #f8c907;">
             <div>
@@ -27,6 +33,18 @@
                 <h2 id="saldo-usuario" style="margin: 4px 0 0 0; color: #f8c907; font-size: 1.8rem;">0 pts</h2>
             </div>
             <div style="font-size: 2.5rem;">⭐</div>
+        </div>
+
+        <!-- Progreso hacia el próximo premio -->
+        <div class="eder-progress-card" id="eder-progreso-tienda">
+            <div class="eder-progress-top">
+                <span class="eder-progress-title">🎯 Próximo premio</span>
+                <span class="eder-progress-level" id="eder-tienda-label">—</span>
+            </div>
+            <div class="eder-progress-track" role="progressbar" aria-label="Progreso hacia el próximo premio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="eder-progress-fill" id="eder-tienda-fill"></div>
+            </div>
+            <p class="eder-progress-hint" id="eder-tienda-hint">Cargando premios…</p>
         </div>
 
         <!-- Catálogo de Premios -->
@@ -41,6 +59,13 @@
             <div id="contenedor-mis-canjes" style="display: flex; flex-direction: column; gap: 8px;">
                 <p style="font-size: 0.85rem; color: var(--text-secondary); text-align: center;">Aún no has canjeado premios.</p>
             </div>
+        </div>
+
+        <!-- Versículo destacado -->
+        <div class="versiculo-card">
+            <span class="versiculo-icono" aria-hidden="true">🕊️</span>
+            <p class="versiculo-texto">«Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.»</p>
+            <cite class="versiculo-ref">Mateo 7:7</cite>
         </div>
 
         <footer class="app-footer" style="margin-top: 30px;">
@@ -197,5 +222,6 @@
             });
         }
     </script>
+    <script src="eder.js"></script>
 </body>
 </html>

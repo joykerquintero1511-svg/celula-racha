@@ -9,7 +9,7 @@
     <!-- Librería oficial de Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="youth-page" data-page="tareas">
 
     <div class="container" style="max-width: 500px;">
         <header>
@@ -21,11 +21,35 @@
             <p>Mantente al día con los anuncios y completa tus desafíos</p>
         </header>
 
+        <!-- Eder te acompaña en los retos -->
+        <div class="eder-widget eder-widget--banner">
+            <div class="eder-mascot" data-eder data-eder-state="happy" data-eder-size="92" aria-hidden="true"></div>
+            <p class="eder-speech" data-eder-messages="¡Cada reto te acerca a tu premio! 🏆|Respira, lee con calma y confía. 📖|¡Tú puedes! Todo lo puedo en Cristo que me fortalece.">¡Cada reto te acerca a tu premio! 🏆</p>
+        </div>
+
+        <!-- Versículo destacado -->
+        <div class="versiculo-card" style="margin-top: 0;">
+            <span class="versiculo-icono" aria-hidden="true">🕊️</span>
+            <p class="versiculo-texto">«Todo lo puedo en Cristo que me fortalece.»</p>
+            <cite class="versiculo-ref">Filipenses 4:13</cite>
+        </div>
+
         <!-- Sección de Anuncios Informativos del Líder -->
         <div style="margin-bottom: 24px;">
             <h3 style="font-size: 1.1rem; margin-bottom: 12px; color: var(--accent-fuego);">🔥 Avisos Importantes</h3>
             <div id="contenedor-anuncios" style="display: flex; flex-direction: column; gap: 10px;">
                 <p style="color: var(--text-secondary); text-align: center;">Cargando anuncios...</p>
+            </div>
+        </div>
+
+        <!-- Progreso de retos completados -->
+        <div class="eder-progress-card" id="eder-progreso-tareas">
+            <div class="eder-progress-top">
+                <span class="eder-progress-title">✨ Retos completados</span>
+                <span class="eder-progress-level" id="eder-tareas-label">0 / 0</span>
+            </div>
+            <div class="eder-progress-track" role="progressbar" aria-label="Progreso de retos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="eder-progress-fill" id="eder-tareas-fill"></div>
             </div>
         </div>
 
@@ -225,5 +249,6 @@
             await renderizarTareas();
         }
     </script>
+    <script src="eder.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
     <link rel="icon" href="icono.png" type="image/png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="youth-page" data-page="panel">
 
     <div class="container">
         <header>
@@ -26,7 +26,11 @@
                 <h2 id="num-racha">0</h2>
                 <p>Semanas Consecutivas</p>
             </div>
+            <div class="eder-mascot eder-mascot--hero" data-eder data-eder-state="happy" data-eder-size="138" aria-hidden="true"></div>
         </div>
+
+        <!-- Eder habla según tu racha -->
+        <p class="eder-speech eder-speech--panel" data-eder-messages="¡Hola! Soy Eder, tu compañero de racha.|Cada paso cuenta. ¡Sigue así! 🔥|Completa tus retos y suma puntos ✨">¡Hola! Soy Eder, tu compañero de racha.</p>
 
         <!-- Estado de Escudos y Récord -->
         <div class="stats-grid">
@@ -40,12 +44,31 @@
             </div>
         </div>
 
+        <!-- Progreso de nivel de racha -->
+        <div class="eder-progress-card" id="eder-progreso-racha">
+            <div class="eder-progress-top">
+                <span class="eder-progress-title">🔥 Nivel de fuego</span>
+                <span class="eder-progress-level" id="eder-nivel-label">Semilla</span>
+            </div>
+            <div class="eder-progress-track" role="progressbar" aria-label="Nivel de racha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="eder-progress-fill" id="eder-nivel-fill"></div>
+            </div>
+            <p class="eder-progress-hint" id="eder-nivel-hint">Escanea tu QR para encender la primera chispa 🔥</p>
+        </div>
+
         <!-- Botones de Acción -->
         <div class="menu-acciones">
             <a href="escanear.html" class="btn btn-primary">📸 Escanear QR de Hoy</a>
             <a href="tareas.html" class="btn btn-secondary">📝 Tareas y Retos Semanales</a>
             <a href="tienda.html" class="btn btn-secondary" style="background: #f39c12; color: #111; font-weight: bold;">🛒 Canjear Puntos (Tienda)</a>
             <button class="btn btn-secondary" onclick="cerrarSesion()" style="background: #c0392b; margin-top: 10px; color: white;">🚪 Cerrar Sesión</button>
+        </div>
+
+        <!-- Versículo destacado -->
+        <div class="versiculo-card">
+            <span class="versiculo-icono" aria-hidden="true">🕊️</span>
+            <p class="versiculo-texto">«No nos cansemos, pues, de hacer bien; porque a su tiempo segaremos, si no desmayamos.»</p>
+            <cite class="versiculo-ref">Gálatas 6:9</cite>
         </div>
 
         <!-- Firma Institucional -->
@@ -76,5 +99,6 @@
             }
         });
     </script>
+    <script src="eder.js"></script>
 </body>
 </html>
