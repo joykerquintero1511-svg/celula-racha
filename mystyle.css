@@ -366,6 +366,36 @@ header p {
    no cambia. Nada de aquí toca la lógica ni la base de datos.
    ========================================================================== */
 
+/* Fuentes alojadas en la propia carpeta /fonts (SIL Open Font License):
+   Nunito variable (400-800) para la interfaz y Lora itálica para los
+   versículos. Así el teléfono no depende de Google Fonts y no hereda
+   tipografías raras del sistema. */
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('fonts/nunito-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Lora';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/lora-italic-latin.woff2') format('woff2');
+}
+
+/* Tipografía propia (Nunito para interfaz, Lora para versículos). Se carga
+   desde /fonts; si el navegador no las carga, cae a Segoe UI/Roboto/Arial.
+   Esto evita que las fuentes personalizadas del teléfono deformen la
+   interfaz. */
+.youth-page,
+.youth-page * {
+    font-family: 'Nunito', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-style: normal;
+}
+
 .youth-page {
     --eder-cream: #fff4df;
     --eder-red: #e11d2e;
@@ -379,6 +409,9 @@ header p {
         #0f1522;
     overscroll-behavior-y: contain;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
 }
 
 .youth-page .container {
@@ -984,7 +1017,7 @@ header p {
     position: relative;
     z-index: 1;
     margin: 0 0 8px;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
     font-style: italic;
     font-size: 0.92rem;
     line-height: 1.55;
@@ -995,7 +1028,7 @@ header p {
     position: relative;
     z-index: 1;
     display: block;
-    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Nunito', 'Segoe UI', Roboto, Arial, sans-serif;
     font-style: normal;
     font-size: 0.7rem;
     letter-spacing: 0.12em;
@@ -1437,7 +1470,7 @@ header p {
 
 .youth-page .eder-modal-verse-text {
     margin: 0 0 6px;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
     font-style: italic;
     font-size: 0.85rem;
     line-height: 1.5;
@@ -1462,6 +1495,183 @@ header p {
 .youth-page .eder-modal-verse[hidden],
 .youth-page .eder-modal-body[hidden] {
     display: none !important;
+}
+
+/* ---------- Móvil: version compacta y legible ---------- */
+@media (max-width: 480px) {
+    .youth-page {
+        padding: 12px;
+    }
+    .youth-page .container {
+        padding: 18px 16px;
+        border-radius: 20px;
+    }
+    .youth-page header {
+        margin-bottom: 14px;
+    }
+    .youth-page .logo-container {
+        margin-bottom: 8px;
+    }
+    .youth-page .logo-img {
+        width: 170px;
+        height: 94px;
+    }
+    .youth-page header h1 {
+        font-size: 1.32rem;
+        line-height: 1.25;
+    }
+    .youth-page header p {
+        font-size: 0.85rem;
+    }
+    .youth-page .eder-widget {
+        margin: 0 0 12px;
+    }
+    .youth-page .eder-widget--login {
+        margin: -2px 0 10px;
+    }
+    .youth-page .eder-widget--login .eder-mascot {
+        width: 112px;
+    }
+    .youth-page .eder-name-tag {
+        font-size: 0.6rem;
+        margin-top: 0;
+    }
+    .youth-page .eder-speech {
+        margin-top: 6px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        border-radius: 12px;
+    }
+    .youth-page .eder-widget--banner {
+        gap: 8px;
+        padding: 10px;
+        margin-bottom: 12px;
+        border-radius: 14px;
+    }
+    .youth-page .eder-widget--banner .eder-mascot {
+        width: 76px;
+    }
+    .youth-page .eder-widget--banner .eder-speech {
+        margin: 0;
+        padding: 8px 11px;
+        font-size: 0.76rem;
+        border-radius: 12px;
+    }
+    .youth-page .versiculo-card {
+        margin: 16px 0 14px;
+        padding: 12px 14px 11px 15px;
+        border-radius: 12px;
+    }
+    .youth-page .versiculo-texto {
+        font-size: 0.82rem;
+        line-height: 1.5;
+    }
+    .youth-page .versiculo-ref {
+        font-size: 0.62rem;
+    }
+    .youth-page .versiculo-icono {
+        top: 6px;
+        right: 8px;
+        font-size: 0.95rem;
+    }
+    .youth-page .eder-progress-card {
+        padding: 11px 12px 10px;
+        margin-bottom: 14px;
+    }
+    .youth-page .eder-progress-top {
+        margin-bottom: 7px;
+        font-size: 0.74rem;
+    }
+    .youth-page .eder-progress-level {
+        font-size: 0.75rem;
+    }
+    .youth-page .eder-progress-hint {
+        font-size: 0.7rem;
+    }
+    .youth-page .racha-card {
+        gap: 6px;
+        padding: 12px;
+    }
+    .youth-page .racha-card .eder-mascot {
+        width: 104px;
+        margin: -8px -8px -10px 0;
+    }
+    .youth-page .racha-card .fuego-animado {
+        font-size: 1.8rem;
+    }
+    .youth-page .racha-card .racha-info h2 {
+        font-size: 1.8rem;
+    }
+    .youth-page .racha-card .racha-info p {
+        font-size: 0.75rem;
+    }
+    .youth-page .eder-speech--panel {
+        margin: -6px auto 12px;
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+    .youth-page .stats-grid {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+    .youth-page .stat-box {
+        padding: 10px 8px;
+    }
+    .youth-page .btn {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+    .youth-page .tab-btn {
+        padding: 9px;
+        font-size: 0.9rem;
+    }
+    .youth-page .menu-acciones {
+        gap: 10px;
+    }
+    .youth-page .eder-modal-root {
+        padding: 12px;
+    }
+    .youth-page .eder-modal {
+        padding: 18px 16px 16px;
+        border-radius: 20px;
+        max-height: calc(100vh - 24px);
+    }
+    .youth-page .eder-modal-mascot {
+        width: 122px;
+        margin-top: -4px;
+    }
+    .youth-page .eder-modal-kicker {
+        font-size: 0.64rem;
+    }
+    .youth-page .eder-modal-title {
+        font-size: 1.18rem;
+    }
+    .youth-page .eder-modal-body {
+        font-size: 0.85rem;
+    }
+    .youth-page .eder-modal-reward {
+        font-size: 0.86rem;
+        padding: 7px 13px;
+    }
+    .youth-page .eder-modal-verse {
+        padding: 10px 12px;
+    }
+    .youth-page .eder-modal-verse-text {
+        font-size: 0.8rem;
+    }
+    .youth-page .eder-modal-btn {
+        padding: 12px;
+    }
+    .youth-page .eder-points-burst {
+        font-size: 1.35rem;
+    }
+    .youth-page .eder-toast {
+        font-size: 0.8rem;
+        padding: 10px 14px;
+    }
+    .youth-page #eder-toast-layer {
+        padding: 0 12px 18px;
+    }
 }
 
 /* ---------- Respuesta reducida a animaciones ---------- */
@@ -1495,22 +1705,32 @@ header p {
 
 /* ---------- Pantallas muy pequeñas ---------- */
 @media (max-width: 360px) {
+    .youth-page .eder-widget--login .eder-mascot {
+        width: 100px;
+    }
     .youth-page .racha-card {
         gap: 6px;
         padding: 12px;
     }
     .youth-page .racha-card .eder-mascot {
-        width: 112px;
+        width: 96px;
         margin-right: -8px;
     }
     .youth-page .racha-card .fuego-animado {
-        font-size: 1.7rem;
+        font-size: 1.6rem;
     }
     .youth-page .racha-card .racha-info h2 {
-        font-size: 1.7rem;
+        font-size: 1.6rem;
     }
     .youth-page .eder-widget--banner {
         gap: 8px;
         padding: 10px;
+    }
+    .youth-page .eder-widget--banner .eder-mascot {
+        width: 70px;
+    }
+    .youth-page .logo-img {
+        width: 150px;
+        height: 84px;
     }
 }
