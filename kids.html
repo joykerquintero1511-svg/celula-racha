@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Célula Kids - Panel de Control</title>
     <link rel="icon" href="logoCKS.png" type="image/png">
-    <link rel="stylesheet" href="mystyle.css">
+    <link rel="stylesheet" href="mystyle.css?v=20261226c">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
@@ -56,20 +56,36 @@
         }
     </style>
 </head>
-<body>
+<body class="youth-page kids-page" data-page="kids" data-eder-idle-seconds="120">
 
     <div class="container" style="max-width: 700px;">
         <header>
             <div class="logo-container">
                 <img src="logoCKS.png" alt="Logo Célula Kids" class="logo-img" style="max-height: 90px; width: auto;">
             </div>
-            <a href="admin.html" class="back-link">⬅️ Volver al Panel de Jóvenes</a>
+            <a href="admin.html" class="back-link kids-admin-only">⬅️ Volver al Panel de Jóvenes</a>
             <h1>🧸 Panel de Control - Célula Kids</h1>
-            <p>Administración manual de niños, asistencia, puntos y tienda</p>
+            <p class="kids-admin-only">Administración manual de niños, asistencia, puntos y tienda</p>
         </header>
 
+        <!-- Eder acompaña a los niños y a la maestra -->
+        <div class="eder-widget eder-widget--banner kids-eder-banner">
+            <div class="eder-mascot" data-eder data-eder-state="happy" data-eder-size="115" aria-hidden="true"></div>
+            <p class="eder-speech" data-eder-messages="¡Hola, pequeños campeones! 🌟|Cada carnet QR que escaneamos enciende su racha 🔥|¡Miren sus puntos en la pantalla! ⭐">¡Hola, pequeños campeones! 🌟</p>
+        </div>
+
+        <!-- Acciones principales -->
+        <div class="kids-top-actions">
+            <button class="btn btn-primary kids-scan-btn" onclick="kidsAbrirEscaner()" style="background: var(--kids-pink); color: #fff; border: none;">📷 Escanear carnet QR</button>
+            <button class="btn btn-secondary kids-tv-btn" id="kids-tv-btn" onclick="kidsToggleTV()" style="background: var(--kids-blue); color: #fff; border: none;">📺 Modo TV</button>
+            <button class="btn btn-secondary kids-print-all-btn kids-admin-only" onclick="kidsImprimirTodos()" style="background: var(--kids-yellow); color: #111; border: none; font-weight: bold;">🖨️ Imprimir todos los QR</button>
+        </div>
+
+        <!-- Podio de campeones (se muestra en Modo TV) -->
+        <div id="kids-podio" class="kids-podio" aria-live="polite"></div>
+
         <!-- Pestañas de Navegación Kids -->
-        <div class="tab-menu" style="display: flex; gap: 8px; margin-bottom: 20px;">
+        <div class="tab-menu kids-admin-only" style="display: flex; gap: 8px; margin-bottom: 20px;">
             <button class="tab-btn active" id="tab-kids-ninos" onclick="cambiarTabKids('ninos')" style="flex: 1;">👶 Niños y Puntos</button>
             <button class="tab-btn" id="tab-kids-tienda" onclick="cambiarTabKids('tienda')" style="flex: 1;">🛒 Tienda Kids</button>
         </div>
@@ -78,7 +94,7 @@
         <!-- SECCIÓN 1: NIÑOS, RACHA Y PUNTOS           -->
         <!-- ========================================== -->
         <div id="sec-kids-ninos" class="kids-seccion">
-            <div class="tarea-card" style="margin-bottom: 25px; border-top: 4px solid var(--kids-pink);">
+            <div class="tarea-card kids-admin-only" style="margin-bottom: 25px; border-top: 4px solid var(--kids-pink);">
                 <h3>👶 Registrar Nuevo Niño / Niña</h3>
                 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
                     <input type="text" id="kids-nombre" placeholder="Nombre completo del niño/a" style="padding: 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-color); color: white;">
@@ -87,7 +103,7 @@
                 </div>
             </div>
 
-            <h3 style="margin-bottom: 15px;">📋 Listado de Pequeños Campeones</h3>
+            <h3 class="kids-admin-only" style="margin-bottom: 15px;">📋 Listado de Pequeños Campeones</h3>
             <div id="lista-ninos-container">
                 <p style="text-align: center; color: var(--text-secondary);">Cargando registros de Célula Kids...</p>
             </div>
@@ -155,7 +171,14 @@
             </div>
         </div>
 
-        <footer class="app-footer" style="margin-top: 30px;">
+        <!-- Versículo destacado -->
+        <div class="versiculo-card kids-versiculo">
+            <span class="versiculo-icono" aria-hidden="true">🕊️</span>
+            <p class="versiculo-texto">«Dejad a los niños venir a mí, y no se lo impidáis; porque de los tales es el reino de Dios.»</p>
+            <cite class="versiculo-ref">Marcos 10:14</cite>
+        </div>
+
+        <footer class="app-footer kids-admin-only" style="margin-top: 30px;">
             <p>Desarrollado y Diseñado por <span>Joyker Quintero</span></p>
         </footer>
     </div>
@@ -236,6 +259,7 @@
             listaNinosGlobal.forEach((nino) => {
                 const card = document.createElement('div');
                 card.className = "kid-card";
+                card.setAttribute('data-kid-id', nino.id);
                 card.innerHTML = `
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
                         <h4 style="margin: 0; font-size: 1.1rem; color: #fff;">🎈 ${nino.nombre}</h4>
@@ -246,12 +270,16 @@
                     </div>
                     <p style="margin: 4px 0; font-size: 0.85rem; color: var(--text-secondary);">👤 Representante: ${nino.representante || 'N/A'}</p>
                     
-                    <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+                    <div class="kids-actions kids-admin-only" style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+                        <button class="btn-kids-action kids-qr-btn" style="background: var(--kids-blue); color: white; flex: 1;" onclick="kidsAbrirCarnet(${nino.id})">🎫 Carnet QR</button>
+                    </div>
+
+                    <div class="kids-actions kids-admin-only" style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
                         <button class="btn-kids-action" style="background: #00a8e8; color: white; flex: 1;" onclick="modificarRachaKids(${nino.id}, ${nino.racha_actual || 0}, 1)">🔥 +1 Racha (Asistió)</button>
                         <button class="btn-kids-action" style="background: #7f8c8d; color: white;" onclick="reiniciarRachaKids(${nino.id}, '${nino.nombre.replace(/'/g, "\\'")}')">🔄 0 Racha</button>
                     </div>
 
-                    <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                    <div class="kids-actions kids-admin-only" style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
                         <button class="btn-kids-action" style="background: #27ae60; color: white; flex: 1;" onclick="modificarPuntosKids(${nino.id}, ${nino.puntos || 0}, 10)">+10 Pts ⭐</button>
                         <button class="btn-kids-action" style="background: #e67e22; color: white; flex: 1;" onclick="modificarPuntosKids(${nino.id}, ${nino.puntos || 0}, -10)">-10 Pts</button>
                         <button class="btn-kids-action" style="background: #c0392b; color: white;" onclick="eliminarNinoKids(${nino.id}, '${nino.nombre.replace(/'/g, "\\'")}')">🗑️</button>
@@ -475,5 +503,9 @@
             if (!error) cargarDatosTiendaKids();
         }
     </script>
+    <script src="eder.js?v=20261226c"></script>
+    <script src="lib/qrcode.min.js"></script>
+    <script src="kids.js?v=20261226c"></script>
 </body>
 </html>
+

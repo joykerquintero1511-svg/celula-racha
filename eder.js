@@ -24,6 +24,9 @@
 
   var PAGE = body.getAttribute('data-page') || '';
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var isKids = body.classList.contains('kids-page');
+  var idleSeconds = parseInt(body.getAttribute('data-eder-idle-seconds'), 10);
+  if (!isFinite(idleSeconds) || idleSeconds <= 0) idleSeconds = 25;
   var uidCounter = 0;
   var mascots = [];
   var activeModal = null;
@@ -356,7 +359,9 @@
     var burst = document.createElement('div');
     burst.className = 'eder-confetti-burst';
 
-    var colors = ['#f92116', '#ff5a36', '#f8c907', '#2f6fb5', '#60a5fa', '#ffffff', '#22c55e'];
+    var colors = isKids
+      ? ['#e81c7f', '#00a8e8', '#70cc18', '#f8c907', '#ffffff', '#ff6fb5']
+      : ['#f92116', '#ff5a36', '#f8c907', '#2f6fb5', '#60a5fa', '#ffffff', '#22c55e'];
     var total = Math.max(12, Math.min(opts.count || 42, 72));
     var frag = document.createDocumentFragment();
 
@@ -1205,7 +1210,7 @@
 
     setInterval(function () {
       if (sleeping || activeModal || document.hidden) return;
-      if (Date.now() - lastInteraction > 25000) sleepAll();
+      if (Date.now() - lastInteraction > idleSeconds * 1000) sleepAll();
     }, 5000);
   }
 
@@ -1215,7 +1220,7 @@
   function initRips() {
     document.addEventListener('pointerdown', function (e) {
       if (reduceMotion) return;
-      var btn = e.target && e.target.closest ? e.target.closest('.btn, .tab-btn, .eder-tab') : null;
+      var btn = e.target && e.target.closest ? e.target.closest('.btn, .tab-btn, .eder-tab, .btn-kids-action') : null;
       if (!btn || btn.disabled || btn.classList.contains('btn-completado')) return;
 
       var rect = btn.getBoundingClientRect();
@@ -1241,6 +1246,7 @@
     __loaded: true,
     version: '1.0.0',
     mount: mountMascot,
+    unmount: unmountMascot,
     mountAll: mountAll,
     setState: setState,
     say: say,
